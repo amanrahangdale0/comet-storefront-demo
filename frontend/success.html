@@ -141,15 +141,15 @@
     <div class="success-wrapper">
         <div class="success-container">
         <div class="success-icon"></div>
-        <h1>Payment Successful!</h1>
-        <p>Thank you for your purchase. Your order has been confirmed and will be processed shortly.</p>
+        <h1>Demo order complete</h1>
+        <p>This is a sample receipt. No payment was processed and no items will ship.</p>
         
         <div class="order-info" id="orderInfo">
             <p><strong>Order ID:</strong> <span id="orderId">Loading...</span></p>
-            <p><strong>Amount Paid:</strong> <span id="amount">₹0</span></p>
-            <p><strong>Order Status:</strong> <span style="color: #4caf50; font-weight: bold;">Confirmed ✓</span></p>
-            <p><strong>Payment Method:</strong> <span id="paymentMethod">Demo Payment Gateway</span></p>
-            <p style="margin-top: 15px; font-size: 14px;">You will receive a confirmation email with your order details shortly.</p>
+            <p><strong>Demo total:</strong> <span id="amount">₹0</span></p>
+            <p><strong>Order Status:</strong> <span style="color: #4caf50; font-weight: bold;">Simulated</span></p>
+            <p><strong>Payment Method:</strong> <span id="paymentMethod">Simulated checkout</span></p>
+            <p style="margin-top: 15px; font-size: 14px;">No email was sent.</p>
         </div>
 
         <a href="/" class="btn-home">Continue Shopping</a>
@@ -161,7 +161,6 @@
         const urlParams = new URLSearchParams(window.location.search);
         const orderId = urlParams.get('orderId');
         const amount = urlParams.get('amount');
-        const isDemo = urlParams.get('demo');
 
         // Update page with order details
         if (orderId) {
@@ -174,9 +173,6 @@
                 maximumFractionDigits: 0
             });
             document.getElementById('amount').textContent = formatter.format(amount);
-        }
-        if (isDemo === 'true') {
-            document.getElementById('paymentMethod').textContent = 'Demo Payment Gateway (Test Mode)';
         }
     </script>
 </body>

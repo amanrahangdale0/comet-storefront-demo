@@ -5,7 +5,6 @@ const bodyParser = require('body-parser');
 const path = require('path');
 
 const productRoutes = require('./routes/products');
-const paymentRoutes = require('./routes/payment');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -21,7 +20,6 @@ app.use('/img', express.static(path.join(__dirname, '../frontend/img')));
 
 // API Routes
 app.use('/api/products', productRoutes);
-app.use('/api/payment', paymentRoutes);
 
 // Root route
 app.get('/', (req, res) => {
@@ -51,8 +49,6 @@ app.listen(PORT, () => {
   console.log(`📦 Environment: ${process.env.NODE_ENV || 'development'}`);
   console.log(`🎭 Payment Mode: Demo Mode (No setup needed!)`);
   console.log('========================================');
-  console.log('\n✨ Ready to accept payments!');
   console.log('👉 Open browser: http://localhost:${PORT}');
-  console.log('💳 Payment accepts any card number!');
   console.log('\n');
 });

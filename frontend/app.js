@@ -171,46 +171,13 @@ if (currentProductImg) {
 // ---------- Initialize UI on load ----------
 updateProductUI(chosenProduct);
 
-// ---------- Payment Integration ----------
-const payButton = document.getElementById('payButton');
+// This portfolio demo creates a receipt without collecting or sending personal data.
+const payButton = document.getElementById("payButton");
 if (payButton) {
-  payButton.addEventListener('click', () => {
-    const customerName = document.getElementById('customerName')?.value;
-    const customerEmail = document.getElementById('customerEmail')?.value;
-    const customerPhone = document.getElementById('customerPhone')?.value;
-    const customerAddress = document.getElementById('customerAddress')?.value;
-
-    // Basic validation
-    if (!customerName || !customerEmail || !customerPhone || !customerAddress) {
-      alert('Please fill in all fields');
-      return;
-    }
-
-    // Email validation
-    if (!customerEmail.includes('@')) {
-      alert('Please enter a valid email address');
-      return;
-    }
-
-    // Get selected size
-    const selectedSize = document.querySelector('.size[style*="background-color: black"]')?.textContent || '42';
-
-    // Store order data for next page
-    const orderData = {
-      productName: chosenProduct.title,
-      price: chosenProduct.price,
-      size: selectedSize,
-      customerInfo: {
-        name: customerName,
-        email: customerEmail,
-        phone: customerPhone,
-        address: customerAddress
-      }
-    };
-
-    localStorage.setItem('pendingOrder', JSON.stringify(orderData));
-    
-    // Redirect to card details page
-    window.location.href = 'card-details.html';
+  payButton.addEventListener("click", () => {
+    const receipt = new URL("success.html", window.location.href);
+    receipt.searchParams.set("orderId", "DEMO-" + Date.now());
+    receipt.searchParams.set("amount", String(chosenProduct.price));
+    window.location.assign(receipt);
   });
 }

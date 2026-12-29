@@ -1,13 +1,17 @@
 {
-  "name": "comet-store",
+  "name": "comet-storefront-demo",
   "version": "1.0.0",
-  "description": "E-commerce store with payment gateway",
-  "main": "server.js",
+  "description": "A sneaker storefront portfolio demo with an anonymous simulated checkout.",
+  "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
     "dev": "nodemon backend/server.js"
   },
-  "keywords": ["ecommerce", "express", "stripe"],
+  "keywords": [
+    "storefront",
+    "express",
+    "demo"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
@@ -15,9 +19,6 @@
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
     "body-parser": "^1.20.2"
-  },
-  "optionalDependencies": {
-    "stripe": "^14.7.0"
   },
   "devDependencies": {
     "nodemon": "^3.0.2"
